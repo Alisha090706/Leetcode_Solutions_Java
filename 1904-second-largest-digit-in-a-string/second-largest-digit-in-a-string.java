@@ -1,16 +1,19 @@
 class Solution {
     public int secondHighest(String s) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
-        HashSet<Integer> set = new HashSet<>();
-        for(char c: s.toCharArray()) {
-            if(Character.isDigit(c) && !set.contains(c - '0')) {
-                pq.add(c - '0');
-                set.add(c - '0');
-                if(pq.size() > 2) {
-                    pq.poll();
+        int first = -1;
+        int second = -1;
+        for(char c : s.toCharArray()) {
+            if(Character.isDigit(c)) {
+                int num = c - '0';
+                if(num > first) {
+                    second = first;
+                    first = num;
+                }
+                else if(num < first && num > second) {
+                    second = num;
                 }
             }
         }
-        return pq.size() == 2 ? pq.poll() : -1;
+        return second;
     }
 }
